@@ -148,7 +148,7 @@ export function InternshipImageStack({
                 }}
                 className={`h-2 rounded-full transition-all duration-300 ${
                   i === activeIndex
-                    ? 'w-6 bg-emerald-500 shadow-md'
+                    ? 'w-6 bg-pink-500 shadow-md'
                     : 'w-2 bg-white/50 hover:bg-white/80'
                 }`}
                 aria-label={`${t('ui.viewPhoto')} ${i + 1}`}
@@ -224,7 +224,7 @@ function Gallery({ prefix, sectionId, imageSets, showCta }: { prefix: string; se
               {/* Text Content */}
               <div className={`w-full ${item.images.length > 0 ? 'lg:w-1/2' : 'lg:w-full max-w-3xl mx-auto'} flex flex-col font-sans`}>
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="text-xs font-sans font-bold px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                  <span className="text-xs font-sans font-bold px-2.5 py-1 rounded-md bg-pink-500/10 text-pink-500 border border-pink-500/20">
                     {item.number}
                   </span>
                   <span className="text-[11px] tracking-widest text-[var(--muted)] uppercase font-sans font-semibold">
@@ -235,7 +235,7 @@ function Gallery({ prefix, sectionId, imageSets, showCta }: { prefix: string; se
                 <h3 className="text-2xl md:text-3xl font-bold text-[var(--foreground)] mb-1 font-sans">
                   {item.institution}
                 </h3>
-                <h4 className="text-lg md:text-xl font-semibold text-emerald-500 mb-2 font-sans">
+                <h4 className="text-lg md:text-xl font-semibold text-pink-500 mb-2 font-sans">
                   {item.role}
                 </h4>
                 <p className="text-xs md:text-sm font-semibold text-[var(--muted)] mb-5 font-sans">
@@ -245,7 +245,7 @@ function Gallery({ prefix, sectionId, imageSets, showCta }: { prefix: string; se
                 <ul className="text-[var(--muted)] text-sm leading-relaxed mb-6 font-sans flex flex-col gap-2.5">
                   {item.description.split('|').map((b) => (
                     <li key={b} className="flex gap-2.5">
-                      <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                      <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-pink-500 shrink-0" />
                       <span>{b}</span>
                     </li>
                   ))}
@@ -351,14 +351,14 @@ export function OrgActivities() {
                 onMouseEnter={() => setHoveredOrgId(item.id)}
                 onMouseLeave={() => setHoveredOrgId(null)}
                 className={`group p-6 rounded-3xl bg-[var(--card-bg)] border transition-all duration-300 shadow-sm flex flex-col font-sans ${
-                  isSelected ? 'border-emerald-500/70 shadow-lg -translate-y-1 ring-1 ring-emerald-500/30' : 'border-[var(--card-border)] hover:border-[var(--muted)]'
+                  isSelected ? 'border-pink-500/70 shadow-lg -translate-y-1 ring-1 ring-pink-500/30' : 'border-[var(--card-border)] hover:border-[var(--muted)]'
                 }`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-2">
                   <div className="flex items-center gap-3">
                     <div
                       className={`w-10 h-10 rounded-xl bg-[var(--background)] border flex items-center justify-center shrink-0 transition-colors ${
-                        isSelected ? 'border-emerald-500/50 text-emerald-500 bg-emerald-500/10' : 'border-[var(--card-border)] text-[var(--muted)] group-hover:text-[var(--foreground)]'
+                        isSelected ? 'border-pink-500/50 text-pink-500 bg-pink-500/10' : 'border-[var(--card-border)] text-[var(--muted)] group-hover:text-[var(--foreground)]'
                       }`}
                     >
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -369,7 +369,7 @@ export function OrgActivities() {
                       </svg>
                     </div>
                     <div>
-                      <h3 className={`font-bold text-sm sm:text-base leading-snug transition-colors font-sans ${isSelected ? 'text-emerald-500' : 'text-[var(--foreground)] group-hover:text-emerald-500'}`}>
+                      <h3 className={`font-bold text-sm sm:text-base leading-snug transition-colors font-sans ${isSelected ? 'text-pink-500' : 'text-[var(--foreground)] group-hover:text-pink-500'}`}>
                         {item.institution}
                       </h3>
                       <p className="text-xs font-semibold text-[var(--muted)] font-sans">
@@ -379,7 +379,7 @@ export function OrgActivities() {
                   </div>
                   <span
                     className={`text-[10px] font-sans tracking-wider px-2.5 py-1 rounded-full border self-start shrink-0 font-medium transition-colors ${
-                      isSelected ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30' : 'bg-[var(--background)] border-[var(--card-border)] text-[var(--muted)]'
+                      isSelected ? 'bg-pink-500/10 text-pink-500 border-pink-500/30' : 'bg-[var(--background)] border-[var(--card-border)] text-[var(--muted)]'
                     }`}
                   >
                     {item.period}
@@ -393,7 +393,7 @@ export function OrgActivities() {
                     <span
                       key={tag}
                       className={`text-[10px] px-2 py-0.5 rounded-md border font-medium font-sans transition-colors ${
-                        isSelected ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' : 'bg-[var(--background)] border-[var(--card-border)] text-[var(--muted)]'
+                        isSelected ? 'bg-pink-500/10 text-pink-500 border-pink-500/20' : 'bg-[var(--background)] border-[var(--card-border)] text-[var(--muted)]'
                       }`}
                     >
                       {tag}
