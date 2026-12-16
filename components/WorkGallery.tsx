@@ -165,7 +165,7 @@ function Gallery({ prefix, sectionId, imageSets, showCta }: { prefix: string; se
   const { t } = useLanguage()
 
   const internships = imageSets.map((images, i) => ({
-    number: `0${i + 1}`,
+    number: String(i + 1).padStart(2, '0'),
     role: t(`${prefix}.${i + 1}.role`),
     institution: t(`${prefix}.${i + 1}.inst`),
     location: t(`${prefix}.${i + 1}.loc`),
@@ -299,7 +299,7 @@ export function ProjectGallery() {
       prefix="proj"
       sectionId="community"
       showCta={false}
-      imageSets={[0, 0, 2].map((count, i) => Array.from({ length: count }, (_, m) => `/galeri/proj-${i + 1}-${m + 1}.jpg`))}
+      imageSets={[1, 0, 2, 3, 1, 1, 7, 4, 1, 1, 4, 4].map((count, i) => Array.from({ length: count }, (_, m) => `/galeri/proj-${i + 1}-${m + 1}.jpg`))}
     />
   )
 }

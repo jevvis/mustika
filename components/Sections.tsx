@@ -487,7 +487,7 @@ export function SkillsSection() {
             </p>
             <div className="flex flex-wrap gap-2">
               {t('skills.card1.tags').split('|').map(badge => (
-                <span key={badge} className="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-[10px] font-medium text-[var(--muted)] whitespace-nowrap">
+                <span key={badge} className="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-[10px] font-medium text-[var(--muted)] max-w-full leading-snug">
                   {badge}
                 </span>
               ))}
@@ -510,7 +510,7 @@ export function SkillsSection() {
             </p>
             <div className="flex flex-wrap gap-2">
               {t('skills.card2.tags').split('|').map(badge => (
-                <span key={badge} className="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-[10px] font-medium text-[var(--muted)] whitespace-nowrap">
+                <span key={badge} className="px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-[10px] font-medium text-[var(--muted)] max-w-full leading-snug">
                   {badge}
                 </span>
               ))}

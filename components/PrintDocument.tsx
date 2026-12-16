@@ -20,7 +20,7 @@ const G = '#db2777'
 const MUTED = '#5c5c5c'
 const OSW = 'var(--font-oswald), Impact, sans-serif'
 
-const TOTAL = 11
+const TOTAL = 12
 const PH = '209.6mm' // tinggi halaman
 const WORK_PHOTO: Record<number, string> = { 5: '/galeri/work-5-1.jpg' }
 const CERT_N = 16
@@ -87,7 +87,7 @@ const Label = ({ children, c = G }: { children: ReactNode; c?: string }) => (
 )
 
 export default function PrintDocument() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const dash = (s: string) => s.replace(/\s—\s/g, ' – ')
 
   // kartu pengalaman: foto bila ada, bila tidak blok hijau dengan nomor besar
@@ -307,8 +307,26 @@ export default function PrintDocument() {
         </div>
       </Page>
 
+      {/* 7. Dokumentasi kegiatan */}
+      <Page n={7} bg={PAPER} waves={{ c: '#0a0a0a', o: 0.05 }}>
+        <Label>{t('proj.label')}</Label>
+        <h2 style={{ fontFamily: OSW, fontSize: '24pt', fontWeight: 700, lineHeight: 1.02, textTransform: 'uppercase', marginTop: 3 }}>{lang === 'en' ? 'Activity Documentation' : 'Dokumentasi Kegiatan'}</h2>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gridTemplateRows: 'repeat(3, 1fr)', gap: '4mm', marginTop: '5mm', height: '156mm' }}>
+          {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((i) => (
+            <div key={i} style={{ position: 'relative', borderRadius: '4mm', overflow: 'hidden', background: '#222', color: '#fff' }}>
+              <Photo src={`/galeri/proj-${i}-1.jpg`} h="100%" pos="center" style={{ position: 'absolute', inset: 0 }} />
+              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,10,10,0) 40%, rgba(10,10,10,.92) 100%)' }} />
+              <div style={{ position: 'absolute', left: '3.5mm', right: '3.5mm', bottom: '3mm' }}>
+                <p style={{ fontSize: 6.2, letterSpacing: '0.12em', fontWeight: 800, color: EMB }}>{t(`proj.${i}.role`)} · {t(`proj.${i}.period`)}</p>
+                <h3 style={{ fontFamily: OSW, fontSize: '10.5pt', fontWeight: 700, lineHeight: 1.12, marginTop: 2, textTransform: 'uppercase' }}>{t(`proj.${i}.inst`)}</h3>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Page>
+
       {/* 7. Organisasi */}
-      <Page n={7} bg={PAPER} waves={{ c: '#0a0a0a', o: 0.06 }}>
+      <Page n={8} bg={PAPER} waves={{ c: '#0a0a0a', o: 0.06 }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 96mm', gap: '12mm', height: '100%' }}>
           <div>
             <Label>{t('org.label')}</Label>
@@ -339,11 +357,11 @@ export default function PrintDocument() {
       </Page>
 
       {/* 8–9. Sertifikat */}
-      <CertPage n={8} from={1} dark />
-      <CertPage n={9} from={9} dark={false} />
+      <CertPage n={9} from={1} dark />
+      <CertPage n={10} from={9} dark={false} />
 
       {/* 10. Kemampuan */}
-      <Page n={10} bg={PAPER} waves={{ c: '#0a0a0a', o: 0.05 }}>
+      <Page n={11} bg={PAPER} waves={{ c: '#0a0a0a', o: 0.05 }}>
         <div style={{ display: 'grid', gridTemplateColumns: '124mm 1fr', gap: '12mm', height: '100%', zoom: 1.12 } as CSSProperties}>
           <div style={{ background: INK, color: '#fff', borderRadius: '6mm', padding: '9mm', alignSelf: 'start' }}>
             <Label c={EMB}>{t('skills.label')}</Label>
@@ -385,7 +403,7 @@ export default function PrintDocument() {
       </Page>
 
       {/* 11. Kontak */}
-      <Page n={11} bg={INK} color="#fff" waves={{ c: EM, o: 0.18 }} footer="#8a8a8a">
+      <Page n={12} bg={INK} color="#fff" waves={{ c: EM, o: 0.18 }} footer="#8a8a8a">
         <div style={{ position: 'absolute', right: '-10mm', bottom: '-34mm', width: '150mm', height: '150mm', borderRadius: '50%', background: 'radial-gradient(circle, rgba(236, 72, 153,.6) 0%, rgba(236, 72, 153,.16) 50%, rgba(236, 72, 153,0) 70%)' }} />
         <div style={{ position: 'relative', height: '100%' }}>
           <Label c={EMB}>{t('contact.label')}</Label>
